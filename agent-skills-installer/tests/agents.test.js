@@ -54,3 +54,12 @@ test('targetsForScope expande correctamente el alcance', () => {
     assert.deepEqual(targetsForScope(agent, 'local'), ['local']);
     assert.deepEqual(targetsForScope(agent, 'both'), ['global', 'local']);
 });
+
+test('antigravity usa las rutas global y local actualizadas', () => {
+    // Verifica la alineación con la documentación oficial de Google Antigravity.
+    const agent = getAgent('antigravity');
+    assert.equal(agent.global, path.join(os.homedir(), '.gemini', 'config', 'skills'));
+    assert.equal(agent.local, '.agents/skills');
+    assert.equal(displayPath(agent, 'global'), path.join('~', '.gemini', 'config', 'skills'));
+    assert.equal(displayPath(agent, 'local'), './.agents/skills');
+});

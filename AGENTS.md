@@ -55,7 +55,7 @@ Usa `global` por defecto. `local` solo si el usuario lo decide.
 | VS Code Copilot | `~/.copilot/skills`            | `./.github/copilot/skills`     |
 | Codex           | `~/.codex/skills`              | `./.codex/skills`              |
 | Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
-| Antigravity     | `~/.gemini/antigravity/skills` | `./.gemini/antigravity/skills` |
+| Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
 
 ## Instalación de skills
 

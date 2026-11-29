@@ -44,7 +44,7 @@ pnpm run setup
 | VS Code Copilot | `~/.copilot/skills`            | `./.github/copilot/skills`     |
 | Codex           | `~/.codex/skills`              | `./.codex/skills`              |
 | Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
-| Antigravity     | `~/.gemini/antigravity/skills` | `./.gemini/antigravity/skills` |
+| Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
 
 El alcance `local` se resuelve desde la raíz del proyecto (carpeta padre de `agent-skills-installer/`), aunque el comando se ejecute dentro de `agent-skills-installer/`.
 

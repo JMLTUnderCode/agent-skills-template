@@ -50,8 +50,8 @@ const agents = [
     {
         id: 'antigravity',
         label: 'Antigravity',
-        global: path.join(home, '.gemini', 'antigravity', 'skills'),
-        local: '.gemini/antigravity/skills',
+        global: path.join(home, '.gemini', 'config', 'skills'),
+        local: '.agents/skills',
     },
 ];
 
