@@ -35,18 +35,22 @@ pnpm run setup
 
 ## Alcance de instalación
 
-| Agente          | Global (recomendado)           | Local (raíz del proyecto)      |
-| --------------- | ------------------------------ | ------------------------------ |
-| Claude Code     | `~/.claude/skills`             | `./.claude/skills`             |
-| OpenCode        | `~/.config/opencode/skills`    | `./.opencode/skills`           |
-| Gemini CLI      | `~/.gemini/skills`             | `./.gemini/skills`             |
-| Cursor          | `~/.cursor/skills`             | `./.cursor/skills`             |
-| VS Code Copilot | `~/.copilot/skills`            | `./.github/copilot/skills`     |
-| Codex           | `~/.codex/skills`              | `./.codex/skills`              |
-| Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
-| Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
+| Agente          | Global (recomendado)         | Local (raíz del proyecto)  |
+| --------------- | ---------------------------- | -------------------------- |
+| Claude Code     | `~/.claude/skills`           | `./.claude/skills`         |
+| OpenCode        | `~/.config/opencode/skills`  | `./.opencode/skills`       |
+| Gemini CLI      | `~/.gemini/skills`           | `./.gemini/skills`         |
+| Cursor          | `~/.cursor/skills`           | `./.cursor/skills`         |
+| VS Code Copilot | `~/.copilot/skills`          | `./.github/copilot/skills` |
+| Codex           | `~/.codex/skills`            | `./.codex/skills`          |
+| Windsurf        | `~/.codeium/windsurf/skills` | `./.windsurf/skills`       |
+| Antigravity     | `~/.gemini/config/skills`    | `./.agents/skills`         |
+| General Agents  | `~/.agents/skills`           | `./.agents/skills`         |
+| Codebuff        | `~/.agents/skills`           | `./.agents/skills`         |
 
 El alcance `local` se resuelve desde la raíz del proyecto (carpeta padre de `agent-skills-installer/`), aunque el comando se ejecute dentro de `agent-skills-installer/`.
+
+`General Agents` es la convención genérica `~/.agents/skills` para cualquier agente que lea skills desde ese directorio. `Codebuff` usa la misma ruta; ambas entradas existen para que el instalador muestre el nombre del agente que realmente vas a usar.
 
 ## Política de conflictos
 
@@ -67,16 +71,16 @@ Ejecuta desde `agent-skills-installer/`:
 pnpm run setup -- --agent opencode --scope global --skills python-pro,typescript-pro --overwrite
 ```
 
-| Flag              | Descripción                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------- |
-| `--agent`         | ID del agente (`claude`, `opencode`, `gemini`, `cursor`, `copilot`, `codex`, `windsurf`, `antigravity`) |
-| `--scope`         | `global`, `local` o `both`                                                                              |
-| `--skills`        | Lista CSV de skill IDs                                                                                  |
-| `--ref`           | Rama/tag de `skills-hub` (default `main`)                                                               |
-| `--overwrite`     | Sobrescribe skills existentes                                                                           |
-| `--skip-existing` | Omite skills existentes                                                                                 |
-| `--cleanup`       | Elimina `node_modules` dentro de `agent-skills-installer/`                                              |
-| `--yes`           | Confirma la limpieza en modo no interactivo                                                             |
+| Flag              | Descripción                                                                                                                    |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `--agent`         | ID del agente (`claude`, `opencode`, `gemini`, `cursor`, `copilot`, `codex`, `windsurf`, `antigravity`, `general`, `codebuff`) |
+| `--scope`         | `global`, `local` o `both`                                                                                                     |
+| `--skills`        | Lista CSV de skill IDs                                                                                                         |
+| `--ref`           | Rama/tag de `skills-hub` (default `main`)                                                                                      |
+| `--overwrite`     | Sobrescribe skills existentes                                                                                                  |
+| `--skip-existing` | Omite skills existentes                                                                                                        |
+| `--cleanup`       | Elimina `node_modules` dentro de `agent-skills-installer/`                                                                     |
+| `--yes`           | Confirma la limpieza en modo no interactivo                                                                                    |
 
 ## Limpieza opcional
 

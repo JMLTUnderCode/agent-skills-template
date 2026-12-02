@@ -56,6 +56,8 @@ Usa `global` por defecto. `local` solo si el usuario lo decide.
 | Codex           | `~/.codex/skills`              | `./.codex/skills`              |
 | Windsurf        | `~/.codeium/windsurf/skills`   | `./.windsurf/skills`           |
 | Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
+| General Agents  | `~/.agents/skills`             | `./.agents/skills`             |
+| Codebuff        | `~/.agents/skills`             | `./.agents/skills`             |
 
 ## Instalación de skills
 

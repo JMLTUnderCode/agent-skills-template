@@ -6,6 +6,12 @@ const PROJECT_ROOT = path.resolve(__dirname, '..', '..');
 
 const agents = [
     {
+        id: 'general',
+        label: 'General Agents',
+        global: path.join(home, '.agents', 'skills'),
+        local: '.agents/skills',
+    },
+    {
         id: 'claude',
         label: 'Claude Code',
         global: path.join(home, '.claude', 'skills'),
@@ -51,6 +57,12 @@ const agents = [
         id: 'antigravity',
         label: 'Antigravity',
         global: path.join(home, '.gemini', 'config', 'skills'),
+        local: '.agents/skills',
+    },
+    {
+        id: 'codebuff',
+        label: 'Codebuff',
+        global: path.join(home, '.agents', 'skills'),
         local: '.agents/skills',
     },
 ];
