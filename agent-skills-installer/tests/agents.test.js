@@ -12,9 +12,9 @@ const {
     PROJECT_ROOT,
 } = require('../lib/agents');
 
-test('agents expone los 8 agentes soportados con rutas global y local', () => {
+test('agents expone los 10 agentes soportados con rutas global y local', () => {
     // Verifica el contrato base usado por el instalador y la documentación.
-    assert.equal(agents.length, 8);
+    assert.equal(agents.length, 10);
     for (const agent of agents) {
         assert.ok(agent.id);
         assert.ok(agent.label);
@@ -62,4 +62,17 @@ test('antigravity usa las rutas global y local actualizadas', () => {
     assert.equal(agent.local, '.agents/skills');
     assert.equal(displayPath(agent, 'global'), path.join('~', '.gemini', 'config', 'skills'));
     assert.equal(displayPath(agent, 'local'), './.agents/skills');
+});
+
+test('general y codebuff comparten la convención ~/.agents/skills', () => {
+    // Confirma que la ruta general y la de Codebuff coinciden en global y local.
+    const general = getAgent('general');
+    const codebuff = getAgent('codebuff');
+    assert.equal(general.label, 'General Agents');
+    assert.equal(general.global, path.join(os.homedir(), '.agents', 'skills'));
+    assert.equal(general.local, '.agents/skills');
+    assert.equal(displayPath(general, 'global'), path.join('~', '.agents', 'skills'));
+    assert.equal(codebuff.label, 'Codebuff');
+    assert.equal(codebuff.global, general.global);
+    assert.equal(codebuff.local, general.local);
 });
