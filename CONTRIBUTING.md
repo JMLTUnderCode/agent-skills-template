@@ -4,7 +4,7 @@ Guía para mantener la plantilla y su instalador.
 
 ## Requisitos
 
-- Node.js >= 18
+- Node.js >= 18 para usar el instalador; >= 21 para ejecutar los tests, porque `node --test` recibe un patrón glob.
 - pnpm
 - Git
 
