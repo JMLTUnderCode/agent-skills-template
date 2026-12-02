@@ -108,13 +108,26 @@ El instalador se mantiene en `agent-skills-installer/`. Para agregar más skills
 
 ## Verificación de desarrollo
 
-Ejecuta desde `agent-skills-installer/`:
+Antes de commitear o abrir un PR, ejecuta desde `agent-skills-installer/`:
 
 ```bash
+pnpm run validate
+```
+
+`validate` encadena tres fases y se detiene en la primera que falle: `pnpm install`, `pnpm run check:fix` (formato y lint con Biome) y `pnpm run test`. Solo si las tres pasan se imprime el cuadro `Aprobado`; ante un fallo muestra el detalle del comando y devuelve código distinto de cero.
+
+El workflow `Validate` corre el mismo script en cada PR hacia `main` que toque `agent-skills-installer/**` o el propio workflow, así que el resultado local y el de CI coinciden.
+
+Comandos individuales:
+
+```bash
+pnpm install
 pnpm run check
 pnpm run check:fix
-pnpm test
+pnpm run test
 ```
+
+El repositorio fija finales de línea LF con `.gitattributes`, por lo que Biome no reporta diferencias de formato según el sistema operativo. Si tu clon es anterior a ese archivo, ejecuta una vez `git add --renormalize .`.
 
 ## Troubleshooting
 

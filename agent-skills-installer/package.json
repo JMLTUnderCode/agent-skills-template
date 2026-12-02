@@ -8,6 +8,7 @@
         "setup": "node install.js",
         "check": "biome check .",
         "check:fix": "biome check --write .",
+        "validate": "node scripts/validate.mjs",
         "test": "node --test --experimental-test-module-mocks \"tests/**/*.test.js\""
     },
     "engines": {
